@@ -32,7 +32,7 @@
       --muted: #526071;
       --line: rgba(15, 27, 45, .2);
       --line-strong: #0f1b2d;
-      --accent: #e85f43;
+      --accent: #b83d27;
     }
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 84px; }
@@ -172,6 +172,9 @@
       #skills { padding-bottom: 36px; }
       #connect { padding-top: 36px; }
     }
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .portrait-wrap { transform: translate(-16px, -12px); }
+    }
     @media (max-width: 767px) {
       :root { --page-pad: 20px; }
       html { scroll-padding-top: 74px; }
@@ -211,9 +214,9 @@
       .bracket.bl { bottom: 10px; left: 10px; }
       .bracket.br { bottom: 10px; right: 10px; }
       .hero-grid { grid-template-columns: 1fr; gap: 34px; }
-      h1 { font-size: 11vw; }
+      h1 { font-size: 12vw; }
       .role-badge { font-size: 15px; }
-      .portrait-wrap { width: min(74%, 285px); justify-self: start; margin-left: 8px; }
+      .portrait-wrap { width: min(74%, 285px); justify-self: center; margin-left: 0; }
       .section { padding-block: 56px; }
       #experience { padding-bottom: 30px; }
       #skills { padding-top: 30px; }
@@ -237,7 +240,8 @@
       .menu-toggle { padding-inline: 8px; font-size: 10px; }
       .header-inner { gap: 8px; }
       .hero-frame { padding-inline: 22px; }
-      h1 { font-size: 10.7vw; }
+      h1 { font-size: 12vw; }
+      footer p { font-size: 9px; letter-spacing: .06em; white-space: nowrap; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
