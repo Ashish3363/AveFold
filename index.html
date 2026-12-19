@@ -6,6 +6,14 @@
   <meta name="theme-color" content="#0f1b2d">
   <meta name="description" content="Ashish Kumar — Associate Software Engineer building reliable, data-driven products.">
   <title>Ashish Kumar — Associate Software Engineer</title>
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      if (localStorage.getItem('ashish-portfolio-theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+      }
+    } catch (_) { /* Keep the dark default when browser storage is unavailable. */ }
+  </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230f1b2d'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,sans-serif' font-size='29' font-weight='700' fill='%23ff7a59'%3EAK%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +27,9 @@
       --line: rgba(241, 230, 210, .2);
       --line-strong: #f1e6d2;
       --accent: #ff7a59;
+      --selection-bg: #fff;
+      --selection-text: #0f1b2d;
+      --header-nav-offset: 48px;
       --page-pad: 32px;
       --content-width: 1152px;
       --mono: "Space Mono", monospace;
@@ -36,6 +47,8 @@
     }
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .48s ease, transform .48s ease; }
+    .js .reveal.is-visible { opacity: 1; transform: translateY(0); }
     body {
       margin: 0;
       min-width: 320px;
@@ -45,7 +58,7 @@
       font-size: 14px;
       transition: background-color .22s ease, color .22s ease;
     }
-    ::selection { background: #fff; color: #0f1b2d; }
+    ::selection { background: var(--selection-bg); color: var(--selection-text); }
     a { color: inherit; }
     button { font: inherit; }
     button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
@@ -61,7 +74,7 @@
       transition: background-color .22s ease;
     }
     .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; }
-    .site-header nav { margin-inline: auto; transform: translateX(48px); }
+    .site-header nav { margin-inline: auto; transform: translateX(var(--header-nav-offset)); }
     .header-actions { display: flex; align-items: center; gap: 34px; }
     .nav-list { display: flex; align-items: center; gap: 30px; margin: 0; padding: 0; list-style: none; }
     .nav-list a { color: var(--muted); text-decoration: none; white-space: nowrap; transition: color .18s ease; }
@@ -89,7 +102,6 @@
     .bracket.bl { bottom: 16px; left: 16px; border-width: 0 0 1px 1px; }
     .bracket.br { bottom: 16px; right: 16px; border-width: 0 1px 1px 0; }
     .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr); gap: clamp(40px, 8vw, 112px); align-items: center; }
-    .kicker { margin: 0 0 18px; color: var(--accent); }
     h1, h2, h3, .display { font-family: var(--display); font-weight: 400; text-transform: uppercase; }
     h1 { max-width: 800px; margin: 0; font-size: clamp(58px, 8vw, 104px); line-height: .9; letter-spacing: .01em; }
     .role-badge { display: inline-flex; align-items: center; min-height: 36px; margin-top: 24px; padding: 0 13px; background: var(--accent); color: var(--bg); font-weight: 700; font-size: 16px; transition: padding .18s ease, background-color .18s ease, color .18s ease; }
@@ -104,12 +116,12 @@
     .portrait-placeholder { height: 100%; background: var(--bg); }
     .section { padding-block: 72px; }
     #experience { padding-bottom: 40px; }
-    #skills { padding-top: 40px; }
-    #skills { padding-bottom: 40px; }
+    #skills { padding-block: 40px; }
     #connect { padding-top: 40px; }
     .section-heading { display: block; margin-bottom: 34px; padding-bottom: 0; border: 0; }
     .section-heading.role-heading { display: block; width: 100%; margin-bottom: 40px; padding-bottom: 2px; border-bottom: 1px solid var(--line-strong); }
     .section-heading.skills-heading { margin-bottom: 26px; }
+    .placeholder-note { max-width: 400px; margin: 14px 0 0; color: var(--muted); line-height: 1.6; }
     h2 { margin: 0; font-family: var(--mono); font-size: 14px; line-height: 1.5; letter-spacing: .1em; color: var(--accent); }
     .skills-layout { display: grid; grid-template-columns: minmax(250px, .7fr) minmax(0, 1fr); gap: clamp(40px, 8vw, 110px); align-items: start; }
     .skills-title { margin: 14px 0 0; color: var(--text); font: clamp(32px, 4vw, 48px)/.95 var(--display); letter-spacing: normal; text-transform: uppercase; word-spacing: -.08em; }
@@ -149,7 +161,6 @@
     .social-name { display: flex; align-items: center; gap: 12px; font-weight: 600; }
     .social-icon { width: 24px; color: var(--accent); font: 14px var(--mono); text-align: center; }
     .social-hint { color: var(--muted); font: 10px var(--mono); letter-spacing: .06em; overflow-wrap: anywhere; }
-    .social-hint:empty { display: none; }
     footer { border-top: 1px solid var(--line); padding: 23px 0 26px; color: var(--muted); text-align: center; }
     .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 22px; flex-wrap: wrap; text-align: left; }
     footer p { margin: 0; font: 11px var(--mono); letter-spacing: .13em; text-align: left; }
@@ -168,8 +179,7 @@
       h1 { font-size: clamp(60px, 8vw, 78px); }
       .section { padding-block: 64px; }
       #experience { padding-bottom: 36px; }
-      #skills { padding-top: 36px; }
-      #skills { padding-bottom: 36px; }
+      #skills { padding-block: 36px; }
       #connect { padding-top: 36px; }
     }
     @media (min-width: 768px) and (max-width: 1023px) {
@@ -219,8 +229,7 @@
       .portrait-wrap { width: min(74%, 285px); justify-self: center; margin-left: 0; }
       .section { padding-block: 56px; }
       #experience { padding-bottom: 30px; }
-      #skills { padding-top: 30px; }
-      #skills { padding-bottom: 30px; }
+      #skills { padding-block: 30px; }
       #connect { padding-top: 30px; }
       .section-heading { margin-bottom: 28px; }
       .skills-layout { grid-template-columns: 1fr; gap: 28px; }
@@ -246,6 +255,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
     }
   </style>
 </head>
@@ -282,11 +292,11 @@
             <p class="role-badge">Associate Software Engineer</p>
             <p class="intro">Passionate about AI and scalable systems, building reliable, data-driven products where intelligence meets real-world impact.</p>
           </div>
-          <div class="portrait-wrap" aria-label="Profile photograph placeholder">
+          <div class="portrait-wrap" id="portraitFrame" role="img" aria-label="Profile photograph placeholder">
             <span class="bracket tl" aria-hidden="true"></span><span class="bracket tr" aria-hidden="true"></span>
             <span class="bracket bl" aria-hidden="true"></span><span class="bracket br" aria-hidden="true"></span>
             <div class="portrait-placeholder" id="portraitPlaceholder" aria-hidden="true"></div>
-            <img class="portrait" id="profileImage" src="assets/profile.jpg" alt="Professional portrait of Ashish Kumar" hidden>
+            <img class="portrait" id="profileImage" src="assets/profile.jpg" alt="Professional portrait of Ashish Kumar" width="600" height="750" decoding="async" hidden>
           </div>
         </div>
       </div>
@@ -294,10 +304,10 @@
 
     <section class="section" id="experience" aria-labelledby="experienceTitle">
       <div class="container">
-        <div class="section-heading role-heading">
+        <div class="section-heading role-heading reveal">
           <h2 id="experienceTitle">Professional Role</h2>
         </div>
-        <article class="experience-card">
+        <article class="experience-card reveal">
           <div class="experience-company">
             <span class="experience-stamp mono">CURRENT ORGANIZATION</span>
             <h3>ARTPARK</h3>
@@ -324,11 +334,11 @@
 
     <section class="section" id="skills" aria-labelledby="skillsTitle">
       <div class="container">
-        <div class="section-heading role-heading skills-heading">
-          <h2>Technical Skills</h2>
+        <div class="section-heading role-heading skills-heading reveal">
+          <h2 id="skillsTitle">Technical Skills</h2>
         </div>
-        <div class="skills-layout">
-          <h2 class="skills-title" id="skillsTitle">Tech Stack</h2>
+        <div class="skills-layout reveal">
+          <h3 class="skills-title">Tech Stack</h3>
           <div class="skill-grid" aria-label="Technical skills">
             <article class="skill-card"><span class="skill-mark">01</span><span class="skill-type">Backend</span><h3>FastAPI</h3></article>
             <article class="skill-card"><span class="skill-mark">02</span><span class="skill-type">Database</span><h3>SQL</h3></article>
@@ -340,10 +350,10 @@
 
     <section class="section" id="connect" aria-labelledby="connectTitle">
       <div class="container">
-        <div class="section-heading role-heading">
+        <div class="section-heading role-heading reveal">
           <h2 id="connectTitle">Contact</h2>
         </div>
-        <div class="connect-grid">
+        <div class="connect-grid reveal">
           <div>
             <h3 class="contact-callout">Let's build something.</h3>
             <p class="connect-copy">Open to full-time roles, freelance work and collaborations. Email is the fastest way to reach me.</p>
@@ -357,7 +367,7 @@
               <span class="social-name"><span class="social-icon" aria-hidden="true">⌘</span>GitHub</span><span class="social-hint">↗</span>
             </a>
             <a class="social-link" href="mailto:ashishsingh3363@gmail.com" aria-label="Email Ashish Kumar, opens your mail app">
-              <span class="social-name"><span class="social-icon" aria-hidden="true">@</span>Email</span><span class="social-hint">↗</span>
+              <span class="social-name"><span class="social-icon" aria-hidden="true">@</span>Email</span><span class="social-hint" aria-hidden="true">✉</span>
             </a>
             <a class="social-link" href="https://www.linkedin.com/in/ashish-kumar-772797231/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile, opens in a new tab">
               <span class="social-name"><span class="social-icon" aria-hidden="true">in</span>LinkedIn</span><span class="social-hint">↗</span>
@@ -377,18 +387,26 @@
       const themeIcon = document.getElementById('themeIcon');
       const menuButton = document.getElementById('menuToggle');
       const nav = document.getElementById('siteNav');
+      const navLinks = [...nav.querySelectorAll('a[href^="#"]')];
       const backdrop = document.getElementById('menuBackdrop');
+      const main = document.querySelector('main');
+      const footer = document.querySelector('footer');
       const profileImage = document.getElementById('profileImage');
       const portraitPlaceholder = document.getElementById('portraitPlaceholder');
+      const portraitFrame = document.getElementById('portraitFrame');
       const resumeLink = document.getElementById('resumeLink');
       const resumeStatus = document.getElementById('resumeStatus');
       const themeStorageKey = 'ashish-portfolio-theme';
       const visitCountElement = document.getElementById('visitCount');
       const visitStorageKey = 'ashish-portfolio-local-visits';
+      const resumeMissingMessage = 'RESUME PDF COULD NOT BE VERIFIED — CHECK assets/Ashish_Kumar_Resume.pdf';
+      const resumeCheckingMessage = 'CHECKING RESUME FILE — PLEASE TRY AGAIN IN A MOMENT';
 
       function updateVisitCount() {
         try {
-          const visits = Number.parseInt(localStorage.getItem(visitStorageKey) || '0', 10) + 1;
+          const storedVisits = Number(localStorage.getItem(visitStorageKey));
+          const previousVisits = Number.isSafeInteger(storedVisits) && storedVisits >= 0 ? storedVisits : 0;
+          const visits = previousVisits + 1;
           localStorage.setItem(visitStorageKey, String(visits));
           visitCountElement.textContent = String(visits);
         } catch (_) {
@@ -412,21 +430,49 @@
       function closeMenu() {
         nav.classList.remove('is-open');
         backdrop.classList.remove('is-visible');
+        main.inert = false;
+        footer.inert = false;
         menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Open navigation menu');
+        menuButton.textContent = '≡ MENU';
       }
 
       function openMenu() {
         nav.classList.add('is-open');
         backdrop.classList.add('is-visible');
+        main.inert = true;
+        footer.inert = true;
         menuButton.setAttribute('aria-expanded', 'true');
+        menuButton.setAttribute('aria-label', 'Close navigation menu');
+        menuButton.textContent = '× CLOSE';
+        navLinks[0]?.focus();
       }
 
       function setActiveSection(sectionId) {
-        nav.querySelectorAll('a[href^="#"]').forEach((link) => {
+        navLinks.forEach((link) => {
           if (link.getAttribute('href') === `#${sectionId}`) link.setAttribute('aria-current', 'location');
           else link.removeAttribute('aria-current');
         });
       }
+
+      function initScrollReveal() {
+        const revealItems = document.querySelectorAll('.reveal');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reducedMotion || !('IntersectionObserver' in window)) {
+          revealItems.forEach((item) => item.classList.add('is-visible'));
+          return;
+        }
+        const observer = new IntersectionObserver((entries, currentObserver) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              currentObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+        revealItems.forEach((item) => observer.observe(item));
+      }
+      initScrollReveal();
 
       const pageSections = [...document.querySelectorAll('main section[id]')];
       function updateActiveSection() {
@@ -448,7 +494,7 @@
             resumeStatus.hidden = true;
             resumeStatus.textContent = '';
           } else if (availability === 'false') {
-            resumeStatus.textContent = 'RESUME PDF NOT FOUND — CHECK assets/Ashish_Kumar_Resume.pdf';
+            resumeStatus.textContent = resumeMissingMessage;
           }
         }
       }
@@ -463,7 +509,8 @@
           if (response.status === 405) {
             response = await fetch(resumeLink.href, { headers: { Range: 'bytes=0-0' }, cache: 'no-store' });
           }
-          setResumeAvailability(String(response.ok));
+          const contentType = (response.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+          setResumeAvailability(String(response.ok && contentType === 'application/pdf'));
         } catch (_) {
           setResumeAvailability('false');
         }
@@ -474,11 +521,14 @@
         if (menuButton.getAttribute('aria-expanded') === 'true') closeMenu();
         else openMenu();
       });
-      backdrop.addEventListener('click', closeMenu);
-      nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-        const targetId = link.getAttribute('href').slice(1);
-        setActiveSection(targetId);
+      backdrop.addEventListener('click', () => {
         closeMenu();
+        menuButton.focus();
+      });
+      navLinks.forEach((link) => link.addEventListener('click', () => {
+        closeMenu();
+        updateActiveSection();
+        if (window.matchMedia('(max-width: 767px)').matches) menuButton.focus();
       }));
       window.addEventListener('scroll', updateActiveSection, { passive: true });
       window.addEventListener('resize', updateActiveSection);
@@ -487,19 +537,44 @@
         if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
           closeMenu();
           menuButton.focus();
+          return;
+        }
+        if (event.key === 'Tab' && menuButton.getAttribute('aria-expanded') === 'true') {
+          const focusCycle = [menuButton, ...navLinks];
+          const firstFocusable = focusCycle[0];
+          const lastFocusable = focusCycle[focusCycle.length - 1];
+          if (!focusCycle.includes(document.activeElement)) {
+            event.preventDefault();
+            (event.shiftKey ? lastFocusable : firstFocusable).focus();
+          } else if (event.shiftKey && document.activeElement === firstFocusable) {
+            event.preventDefault();
+            lastFocusable.focus();
+          } else if (!event.shiftKey && document.activeElement === lastFocusable) {
+            event.preventDefault();
+            firstFocusable.focus();
+          }
         }
       });
       window.matchMedia('(min-width: 768px)').addEventListener('change', (event) => {
         if (event.matches) closeMenu();
       });
-      profileImage.addEventListener('load', () => {
+      function showProfileImage() {
         profileImage.hidden = false;
         portraitPlaceholder.hidden = true;
-      });
-      profileImage.addEventListener('error', () => {
+        portraitFrame.removeAttribute('role');
+        portraitFrame.removeAttribute('aria-label');
+      }
+      function showPortraitFallback() {
         profileImage.hidden = true;
         portraitPlaceholder.hidden = false;
-      });
+        portraitFrame.setAttribute('aria-label', 'Profile photograph placeholder; add an image at assets/profile.jpg');
+      }
+      profileImage.addEventListener('load', showProfileImage);
+      profileImage.addEventListener('error', showPortraitFallback);
+      if (profileImage.complete) {
+        if (profileImage.naturalWidth > 0) showProfileImage();
+        else showPortraitFallback();
+      }
       resumeLink.addEventListener('click', (event) => {
         const availability = event.currentTarget.dataset.available;
         if (availability === 'unverified') return;
@@ -507,7 +582,7 @@
           event.preventDefault();
           resumeStatus.textContent = availability === 'checking'
             ? 'CHECKING RESUME FILE — PLEASE TRY AGAIN IN A MOMENT'
-            : 'RESUME PDF NOT FOUND — CHECK assets/Ashish_Kumar_Resume.pdf';
+            : resumeMissingMessage;
           resumeStatus.hidden = false;
         }
       });
